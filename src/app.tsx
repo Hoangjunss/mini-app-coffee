@@ -9,6 +9,7 @@ import MerchantRootPage from './pages/menu'
 import MerchantOrdersPage from './pages/orders'
 import MerchantOrdersViewPage from './pages/orders.view'
 import AdminPage from './pages/admin'
+import { AdminLogin } from './modules/admin/components'
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -32,6 +33,7 @@ const MyApp = () => {
                   <Route path="/orders/view" element={<MerchantOrdersViewPage />} />
                   <Route path="/info" element={<MerchantInfoPage />} />
                   <Route path="/admin" element={<AdminPage />} />
+                  <Route path="/login" element={<AdminLogin />} />
                 </AnimationRoutes>
               </ZMPRouter>
             </RootProvider>

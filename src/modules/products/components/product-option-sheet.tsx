@@ -1,9 +1,10 @@
 import React, { useState } from 'react'
-import { Button, Checkbox, List, Text } from 'zmp-ui'
+import { Button, Checkbox, Text } from 'zmp-ui'
 import { formatMoney } from '@/utils/format'
 import { Product, Topping } from '../use-menu'
 import { COFFEE_SIZES, SUGAR_OPTIONS, ICE_OPTIONS, DEFAULT_SUGAR, DEFAULT_ICE } from '@/constants/coffee'
 import type { CoffeeSize, SugarLevel, IceLevel } from '@/constants/coffee'
+import { clsx } from '@/utils/clsx'
 
 type Props = {
   item: Product
@@ -42,32 +43,49 @@ export function ProductOptionsSheet({ item, onClose, onAdd }: Props) {
   }
 
   return (
-    <div className="max-h-[80vh] overflow-auto">
+    <div className="max-h-[75vh] overflow-auto pb-safe">
       {/* Size selector */}
       {item.sizes.length > 0 && (
-        <div className="px-4 py-3">
-          <Text size="large" className="font-medium mb-2">Chọn Size</Text>
-          <div className="flex gap-2">
+        <div className="px-5 py-4">
+          <Text className="text-base font-semibold text-text mb-3">Chon Size</Text>
+          <div className="grid grid-cols-3 gap-3">
             {item.sizes.map(size => (
               <button
                 key={size.label}
                 onClick={() => setSelectedSize(size.label as CoffeeSize)}
-                className={`flex-1 py-2 rounded-lg border-2 transition-all ${
+                className={clsx(
+                  'relative py-4 rounded-2xl border-2 transition-all duration-200',
                   selectedSize === size.label
-                    ? 'border-primary bg-primary/10 text-primary font-bold'
-                    : 'border-border text-text-secondary'
-                }`}
+                    ? 'border-primary bg-primary/5 shadow-soft'
+                    : 'border-border bg-surface hover:border-primary/30'
+                )}
               >
-                <div className="text-center">
-                  <div className="font-bold">{size.label}</div>
-                  <div className="text-xs">
-                    {size.priceModifier === 0
-                      ? formatMoney(item.price)
-                      : size.priceModifier > 0
-                      ? `+${formatMoney(size.priceModifier)}`
-                      : formatMoney(size.priceModifier)}
-                  </div>
+                {/* Size Label */}
+                <div className={clsx(
+                  'text-2xl font-bold mb-1',
+                  selectedSize === size.label ? 'text-primary' : 'text-text'
+                )}>
+                  {size.label}
                 </div>
+                {/* Price */}
+                <div className={clsx(
+                  'text-xs font-medium',
+                  selectedSize === size.label ? 'text-primary' : 'text-text-secondary'
+                )}>
+                  {size.priceModifier === 0
+                    ? formatMoney(item.price)
+                    : size.priceModifier > 0
+                    ? `+${formatMoney(size.priceModifier)}`
+                    : formatMoney(size.priceModifier)}
+                </div>
+                {/* Selected Indicator */}
+                {selectedSize === size.label && (
+                  <div className="absolute top-2 right-2 w-5 h-5 rounded-full bg-primary flex items-center justify-center">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none">
+                      <path d="M5 13L9 17L19 7" stroke="white" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"/>
+                    </svg>
+                  </div>
+                )}
               </button>
             ))}
           </div>
@@ -76,50 +94,72 @@ export function ProductOptionsSheet({ item, onClose, onAdd }: Props) {
 
       {/* Toppings */}
       {item.toppings.filter(t => t.status === 'ACTIVE').length > 0 && (
-        <div className="px-4 py-3 border-t border-divider">
-          <Text size="large" className="font-medium mb-2">Thêm Topping</Text>
-          <List>
+        <div className="px-5 py-4 border-t border-divider">
+          <Text className="text-base font-semibold text-text mb-3">Them Topping</Text>
+          <div className="space-y-2">
             {item.toppings
               .filter(t => t.status === 'ACTIVE')
-              .map(topping => (
-                <List.Item
-                  key={topping.id}
-                  title={topping.name}
-                  suffix={
-                    <Checkbox
-                      value={topping.id.toString()}
-                      checked={selectedToppings.some(t => t.id === topping.id)}
-                      onChange={() => toggleTopping(topping)}
-                    />
-                  }
-                  onClick={() => toggleTopping(topping)}
-                >
-                  <div className="flex justify-between w-full">
-                    <span>{topping.name}</span>
-                    <span className={topping.price > 0 ? 'text-primary' : 'text-text-subtle'}>
-                      {topping.price === 0 ? 'Miễn phí' : `+${formatMoney(topping.price)}`}
+              .map(topping => {
+                const isSelected = selectedToppings.some(t => t.id === topping.id)
+                return (
+                  <button
+                    key={topping.id}
+                    onClick={() => toggleTopping(topping)}
+                    className={clsx(
+                      'w-full flex items-center justify-between p-4 rounded-xl border-2 transition-all',
+                      isSelected
+                        ? 'border-primary bg-primary/5'
+                        : 'border-border bg-surface'
+                    )}
+                  >
+                    <div className="flex items-center gap-3">
+                      <div className={clsx(
+                        'w-5 h-5 rounded-md border-2 flex items-center justify-center transition-all',
+                        isSelected
+                          ? 'bg-primary border-primary'
+                          : 'border-text-subtle'
+                      )}>
+                        {isSelected && (
+                          <svg width="12" height="12" viewBox="0 0 24 24" fill="none">
+                            <path d="M5 13L9 17L19 7" stroke="white" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"/>
+                          </svg>
+                        )}
+                      </div>
+                      <span className={clsx(
+                        'font-medium',
+                        isSelected ? 'text-primary' : 'text-text'
+                      )}>
+                        {topping.name}
+                      </span>
+                    </div>
+                    <span className={clsx(
+                      'text-sm font-medium',
+                      topping.price > 0 ? 'text-primary' : 'text-text-subtle'
+                    )}>
+                      {topping.price === 0 ? 'Mien phi' : `+${formatMoney(topping.price)}`}
                     </span>
-                  </div>
-                </List.Item>
-              ))}
-          </List>
+                  </button>
+                )
+              })}
+          </div>
         </div>
       )}
 
       {/* Sugar level */}
       {item.sugarOptions.length > 0 && (
-        <div className="px-4 py-3 border-t border-divider">
-          <Text size="large" className="font-medium mb-2">Lượng đường</Text>
-          <div className="flex gap-2 flex-wrap">
+        <div className="px-5 py-4 border-t border-divider">
+          <Text className="text-base font-semibold text-text mb-3">Luong duong</Text>
+          <div className="flex flex-wrap gap-2">
             {item.sugarOptions.map(opt => (
               <button
                 key={opt}
                 onClick={() => setSugarLevel(opt as SugarLevel)}
-                className={`px-3 py-1.5 rounded-full border transition-all text-sm ${
+                className={clsx(
+                  'px-4 py-2.5 rounded-full border-2 text-sm font-medium transition-all',
                   sugarLevel === opt
-                    ? 'border-primary bg-primary/10 text-primary font-medium'
-                    : 'border-border text-text-secondary'
-                }`}
+                    ? 'border-primary bg-primary text-white'
+                    : 'border-border text-text-secondary hover:border-primary/30'
+                )}
               >
                 {opt}
               </button>
@@ -130,18 +170,19 @@ export function ProductOptionsSheet({ item, onClose, onAdd }: Props) {
 
       {/* Ice level */}
       {item.iceOptions.length > 0 && (
-        <div className="px-4 py-3 border-t border-divider">
-          <Text size="large" className="font-medium mb-2">Lượng đá</Text>
-          <div className="flex gap-2 flex-wrap">
+        <div className="px-5 py-4 border-t border-divider">
+          <Text className="text-base font-semibold text-text mb-3">Luong da</Text>
+          <div className="flex flex-wrap gap-2">
             {item.iceOptions.map(opt => (
               <button
                 key={opt}
                 onClick={() => setIceLevel(opt as IceLevel)}
-                className={`px-3 py-1.5 rounded-full border transition-all text-sm ${
+                className={clsx(
+                  'px-4 py-2.5 rounded-full border-2 text-sm font-medium transition-all',
                   iceLevel === opt
-                    ? 'border-primary bg-primary/10 text-primary font-medium'
-                    : 'border-border text-text-secondary'
-                }`}
+                    ? 'border-primary bg-primary text-white'
+                    : 'border-border text-text-secondary hover:border-primary/30'
+                )}
               >
                 {opt}
               </button>
@@ -150,10 +191,22 @@ export function ProductOptionsSheet({ item, onClose, onAdd }: Props) {
         </div>
       )}
 
-      {/* Add to cart button */}
-      <div className="p-4 border-t border-divider">
-        <Button fullWidth variant="primary" onClick={() => onAdd({ toppings: selectedToppings, size: selectedSize, sizeModifier, sugarLevel, iceLevel })}>
-          Thêm vào giỏ — {formatMoney(previewPrice)}
+      {/* Add to cart button - Fixed at bottom */}
+      <div className="sticky bottom-0 p-5 bg-background border-t border-divider">
+        <Button 
+          fullWidth 
+          variant="primary" 
+          size="large"
+          className="h-14 text-base font-semibold rounded-2xl"
+          onClick={() => onAdd({ 
+            toppings: selectedToppings, 
+            size: selectedSize, 
+            sizeModifier, 
+            sugarLevel, 
+            iceLevel 
+          })}
+        >
+          Them vao gio - {formatMoney(previewPrice)}
         </Button>
       </div>
     </div>

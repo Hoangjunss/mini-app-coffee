@@ -23,89 +23,143 @@ export function MerchantMenuPage() {
 
   const chipListRef = React.useRef<ChipListRef<React.Key>>(null)
   const scrollingRef = React.useRef<boolean>(false)
-  const scrollingTimeout = React.useRef<ReturnType<typeof setTimeout>>()
+  const contentRef = React.useRef<HTMLDivElement>(null)
 
   useEffect(() => {
-    function onScroll() {
-      if (scrollingRef.current) return
-      const items = document.querySelectorAll(`.section-wrapper-${CSS.escape(id)}`)
-      let middleId = ''
-      const middle = window.innerHeight / 2
-      items.forEach((item) => {
-        const rect = item.getBoundingClientRect()
-        if (rect.top < middle && rect.bottom > middle) {
-          middleId = item.getAttribute('data-id') || ''
-        }
-      })
-      if (middleId) {
-        chipListRef.current?.setActive(Number(middleId))
-      }
+    if (menu && menu.length > 0) {
+      chipListRef.current?.setActive(menu[0].category.id)
     }
-    const page = document.querySelector('.zaui-page')
-    page?.addEventListener('scroll', onScroll)
-    return () => {
-      page?.removeEventListener('scroll', onScroll)
-    }
-  }, [id])
+  }, [menu])
 
   if (isLoading) return <MerchantMenuPageLoading />
-  if (!merchant || !menu) throw new MerchantNotFoundError()
+  if (!merchant) throw new MerchantNotFoundError()
 
-  const options = menu.map((item) => ({ label: item.category.name, value: item.category.id }))
+  const isEmpty = !menu || menu.length === 0
+
+  function handleScroll(e: React.UIEvent<HTMLDivElement>) {
+    if (scrollingRef.current) return
+    const target = e.target as HTMLDivElement
+    const sections = target.querySelectorAll('[data-section-id]')
+    const headerOffset = 120
+
+    for (let i = 0; i < sections.length; i++) {
+      const section = sections[i] as HTMLElement
+      const rect = section.getBoundingClientRect()
+      if (rect.top <= headerOffset && rect.bottom > headerOffset) {
+        const sectionId = section.dataset.sectionId
+        if (sectionId) {
+          chipListRef.current?.setActive(Number(sectionId))
+        }
+        break
+      }
+    }
+  }
+
+  function scrollToSection(categoryId: React.Key) {
+    const section = document.querySelector(`[data-section-id="${categoryId}"]`)
+    if (section && contentRef.current) {
+      scrollingRef.current = true
+      const headerOffset = 116
+      const elementPosition = section.getBoundingClientRect().top
+      const offsetPosition = contentRef.current.scrollTop + elementPosition - headerOffset
+
+      contentRef.current.scrollTo({
+        top: offsetPosition,
+        behavior: 'smooth',
+      })
+
+      setTimeout(() => {
+        scrollingRef.current = false
+      }, 500)
+    }
+  }
 
   return (
-    <div>
-      <Header title={merchant.name} showBackIcon={false} className="no-divider" />
-      <div className="bg-background fixed left-0 right-0 top-[calc(var(--zaui-safe-area-inset-top)+44px)] z-10 shadow-[0px_0px_0px_1px] shadow-divider overflow-hidden">
-        <Suspense fallback={<div className="h-[48px]" />}>
-          <ChipList
-            ref={chipListRef}
-            className="py-2 bg-background"
-            defaultValue={options[0]}
-            options={options}
-            onChange={(option) => {
-              const page = document.querySelector('.zaui-page')
-              const el = document.getElementById(`section-${id}-${option.value}`)
-              scrollingRef.current = true
-              clearTimeout(scrollingTimeout.current)
-              if (page && el) {
-                page.scrollTo({
-                  top: el.offsetTop - 152,
-                  behavior: 'smooth',
-                })
-              }
-              scrollingTimeout.current = setTimeout(() => {
-                scrollingRef.current = false
-              }, 1500)
-            }}
-          />
-        </Suspense>
+    <div className="fixed inset-0 flex flex-col bg-background">
+      {/* Fixed Header */}
+      <div className="bg-surface z-20 border-b border-border">
+        <div className="inset-top" />
+        {/* Store Name Header */}
+        <div className="h-14 px-5 flex items-center">
+          <div className="flex items-center gap-3 flex-1 min-w-0">
+            <img 
+              src={merchant.logoUrl} 
+              alt={merchant.name}
+              className="w-9 h-9 rounded-full object-cover border-2 border-primary/20"
+            />
+            <div className="min-w-0 flex-1">
+              <Text className="font-semibold text-text truncate">{merchant.name}</Text>
+              <Text size="xSmall" className="text-primary">Dang mo cua</Text>
+            </div>
+          </div>
+          {/* Search Icon */}
+          <button className="w-10 h-10 rounded-full bg-surface-elevated flex items-center justify-center">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" className="text-text-secondary">
+              <path d="M21 21L15.5 15.5M17 10C17 13.866 13.866 17 10 17C6.13401 17 3 13.866 3 10C3 6.13401 6.13401 3 10 3C13.866 3 17 6.13401 17 10Z" stroke="currentColor" strokeWidth="2" strokeLinecap="round"/>
+            </svg>
+          </button>
+        </div>
+        
+        {/* Category Chips */}
+        {!isEmpty && (
+          <div className="py-3 border-t border-divider">
+            <Suspense fallback={<div className="h-10" />}>
+              <ChipList
+                ref={chipListRef}
+                options={menu.map((item) => ({
+                  value: item.category.id,
+                  label: item.category.name,
+                }))}
+                onChange={(option) => scrollToSection(option.value)}
+                className="category-chips"
+              />
+            </Suspense>
+          </div>
+        )}
       </div>
-      <div style={{ height: 90 }} />
-      {menu.length === 0 && <MenuEmpty />}
-      {menu.length > 0 && (
-        <div className="bg-background py-4">
-          <div className="px-4 flex flex-col gap-4">
-            {menu.map((menuItem) => (
-              <div
-                key={menuItem.category.id}
-                data-id={menuItem.category.id}
-                className={`section-wrapper-${id}`}
-                id={`section-wrapper-${id}-${menuItem.category.id}`}
+
+      {/* Scrollable Content */}
+      <div 
+        ref={contentRef}
+        className="flex-1 overflow-y-auto hide-scrollbar"
+        onScroll={handleScroll}
+      >
+        {isEmpty ? (
+          <MenuEmpty />
+        ) : (
+          <div className="px-4 pb-32">
+            {menu.map((section) => (
+              <div 
+                key={section.category.id} 
+                data-section-id={section.category.id}
+                className="pt-6"
               >
-                <Text size="large" className="font-medium" id={`section-${id}-${menuItem.category.id}`}>
-                  {menuItem.category.name}
-                </Text>
-                <div className="mt-3 grid grid-cols-2 gap-3">
-                  {menuItem.products?.map((product) => <ProductItem key={product.id} item={product} />)}
+                {/* Section Header */}
+                <div className="mb-4">
+                  <h2 className="section-header">{section.category.name}</h2>
+                  {section.category.description && (
+                    <Text size="small" className="text-text-secondary mt-1 ml-4">
+                      {section.category.description}
+                    </Text>
+                  )}
+                </div>
+                
+                {/* Products Grid */}
+                <div className="grid grid-cols-2 gap-4">
+                  {section.products
+                    .filter((product) => product.status !== 'INACTIVE')
+                    .map((product) => (
+                      <ProductItem key={product.id} item={product} />
+                    ))}
                 </div>
               </div>
             ))}
           </div>
-        </div>
-      )}
+        )}
+      </div>
+
+      {/* Floating Cart */}
       <CartFloatingCounter />
-      <div className="bg-white" style={{ height: 48 }} />
     </div>
   )
 }

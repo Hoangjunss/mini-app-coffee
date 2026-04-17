@@ -1,268 +1,176 @@
 import React, { useState } from 'react'
-import { Button, Checkbox, Icon, List, Sheet, Text } from 'zmp-ui'
+import { Button, Icon, Sheet, Text } from 'zmp-ui'
 
-import { Portal } from '@/components/portal'
-import { useToggle } from '@/hooks/use-toggle'
+import { Portal } from '@/components'
 import { useMerchantEnableOrder } from '@/modules/merchants/use-merchant'
 import { useCart } from '@/modules/orders/use-cart'
 import { clsx } from '@/utils/clsx'
 import { formatMoney } from '@/utils/format'
 
 import { Product, Topping } from '../use-menu'
+import { ProductOptionsSheet } from './product-option-sheet'
+import type { CoffeeSize, SugarLevel, IceLevel } from '@/constants/coffee'
 
 type Props = {
   item: Product
-  onAddSuccess?: () => void
 }
 
-export function ProductItem({ item, onAddSuccess }: Props) {
-  const actions = useCart((state) => state.actions)
-
+export function ProductItem({ item }: Props) {
+  const [showSheet, setShowSheet] = useState(false)
+  const { actions } = useCart()
   const enableOrder = useMerchantEnableOrder()
 
-  const [openOptions, togglerOption] = useToggle(false)
-  const [openDetail, togglerDetail] = useToggle(false)
-  const itemCount = useCart((state) =>
-    Object.values(state.items)
-      .filter((i) => i.id.startsWith(String(item.id)))
-      .reduce((acc, item) => acc + item.quantity, 0),
-  )
+  const isSoldOut = item.status === 'SOLD_OUT'
+  const hasOptions = item.sizes.length > 0 || item.toppings.filter(t => t.status === 'ACTIVE').length > 0 || item.sugarOptions.length > 0 || item.iceOptions.length > 0
 
-  function addToCart(toppings?: Topping[]) {
-    actions.add({ product: item, toppings })
-    onAddSuccess?.()
-  }
-
-  function handleClickDetail() {
-    togglerDetail.on()
-  }
-
-  function handleClickAdd() {
-    if (item.toppings && item.toppings.length > 0) {
-      togglerOption.on()
+  function handleClickAddToCart() {
+    if (isSoldOut) return
+    if (hasOptions) {
+      setShowSheet(true)
     } else {
-      addToCart()
+      actions.add({ product: item })
     }
+  }
+
+  function handleAddWithOptions(opts: {
+    toppings: Topping[]
+    size?: CoffeeSize | null
+    sizeModifier?: number
+    sugarLevel?: SugarLevel | null
+    iceLevel?: IceLevel | null
+  }) {
+    actions.add({
+      product: item,
+      toppings: opts.toppings,
+      size: opts.size,
+      sizeModifier: opts.sizeModifier,
+      sugarLevel: opts.sugarLevel,
+      iceLevel: opts.iceLevel,
+    })
+    setShowSheet(false)
   }
 
   return (
     <>
-      <div
-        className="relative border border-solid border-[#DCDFE5] rounded-lg overflow-hidden"
-        onClick={handleClickDetail}
+      <div 
+        className={clsx(
+          'card-modern group cursor-pointer',
+          isSoldOut && 'opacity-60'
+        )}
+        onClick={handleClickAddToCart}
       >
-        <div className="aspect-w-16 aspect-h-12">
-          <img src={item.imageUrl} alt={item.name} className="w-full h-full object-center object-cover" />
-        </div>
-        <div className="p-3 flex flex-col gap-2">
-          <div className="line-clamp-2 h-[42px] font-bold">{item.name}</div>
-          <div className="flex items-center justify-between">
-            <span className="text-primary shrink-0">
-              <Text size="small">{formatMoney(item.price)}</Text>
-            </span>
-            {enableOrder && (
-              <Button
-                className="shrink-0 relative after:content-[''] after:absolute after:-inset-2 after:bg-transparent"
-                icon={<Icon icon="zi-plus" />}
-                size="small"
-                variant="primary"
+        {/* Image Container */}
+        <div className="relative aspect-[4/3] overflow-hidden">
+          <img
+            src={item.imageUrl}
+            alt={item.name}
+            className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+          />
+          
+          {/* Gradient Overlay */}
+          <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent opacity-0 group-active:opacity-100 transition-opacity" />
+          
+          {/* Sold Out Badge */}
+          {isSoldOut && (
+            <div className="absolute inset-0 flex items-center justify-center bg-black/40">
+              <span className="bg-white/90 text-text px-4 py-2 rounded-full text-sm font-semibold">
+                Het hang
+              </span>
+            </div>
+          )}
+          
+          {/* Quick Add Button */}
+          {enableOrder && !isSoldOut && (
+            <div className="absolute bottom-3 right-3">
+              <button 
+                className="w-10 h-10 rounded-full bg-white shadow-medium flex items-center justify-center text-primary transition-transform active:scale-90"
                 onClick={(e) => {
                   e.stopPropagation()
-                  handleClickAdd()
+                  handleClickAddToCart()
                 }}
-              />
+              >
+                <Icon icon="zi-plus" size={20} />
+              </button>
+            </div>
+          )}
+        </div>
+
+        {/* Content */}
+        <div className="p-4">
+          {/* Product Name */}
+          <Text 
+            size="large" 
+            className="font-semibold text-text line-clamp-1 mb-1"
+          >
+            {item.name}
+          </Text>
+          
+          {/* Description */}
+          {item.description && (
+            <Text 
+              size="small" 
+              className="text-text-secondary line-clamp-2 mb-3 leading-relaxed"
+            >
+              {item.description}
+            </Text>
+          )}
+          
+          {/* Price & Options Row */}
+          <div className="flex items-center justify-between">
+            <div className="flex flex-col">
+              <span className="text-lg font-bold text-primary">
+                {formatMoney(item.price)}
+              </span>
+              {item.sizes.length > 0 && (
+                <span className="text-xs text-text-subtle">
+                  Size M
+                </span>
+              )}
+            </div>
+            
+            {/* Size Indicators */}
+            {item.sizes.length > 0 && (
+              <div className="flex gap-1">
+                {item.sizes.map(size => (
+                  <span 
+                    key={size.label}
+                    className="w-6 h-6 rounded-full bg-surface-elevated text-xs font-medium flex items-center justify-center text-text-secondary"
+                  >
+                    {size.label}
+                  </span>
+                ))}
+              </div>
             )}
           </div>
         </div>
-        {itemCount > 0 && (
-          <div className="absolute right-3 top-3 bg-white w-[28px] h-[28px] border border-solid border-black/20 rounded-full flex items-center justify-center">
-            <span className="font-bold">{itemCount}</span>
-          </div>
-        )}
       </div>
+
+      {/* Options Sheet */}
       <Portal>
-        <Sheet autoHeight visible={openDetail} onClose={togglerDetail.off} unmountOnClose>
-          <DetailSheetContent
-            enableOrder={enableOrder}
-            item={item}
-            onClose={togglerDetail.off}
-            onAdd={() => {
-              togglerDetail.off()
-              handleClickAdd()
-            }}
-          />
-        </Sheet>
-        <Sheet autoHeight visible={openOptions} onClose={togglerOption.off} unmountOnClose>
-          <OptionsSheetContent
-            item={item}
-            onClose={togglerOption.off}
-            onAdd={(toppings) => {
-              togglerOption.off()
-              addToCart(toppings)
-            }}
+        <Sheet
+          visible={showSheet}
+          onClose={() => setShowSheet(false)}
+          height="auto"
+        >
+          {/* Custom header inside Sheet */}
+          <div className="p-4 border-b border-divider flex items-center gap-3 bg-white sticky top-0 z-10">
+            <img 
+              src={item.imageUrl} 
+              alt={item.name}
+              className="w-12 h-12 rounded-xl object-cover"
+            />
+            <div>
+              <Text size="large" className="font-semibold">{item.name}</Text>
+              <Text size="small" className="text-primary font-medium">{formatMoney(item.price)}</Text>
+            </div>
+          </div>
+          <ProductOptionsSheet 
+            item={item} 
+            onClose={() => setShowSheet(false)} 
+            onAdd={handleAddWithOptions}
           />
         </Sheet>
       </Portal>
     </>
-  )
-}
-
-function DetailSheetContent({
-  item,
-  onClose,
-  onAdd,
-  enableOrder,
-}: {
-  item: Product
-  onClose: () => void
-  onAdd?: () => void
-  enableOrder: boolean
-}) {
-  return (
-    <div className="max-h-[80vh] overflow-auto primary-scrollbar">
-      <div className="h-full">
-        <div className="p-3 pb-4">
-          <div className="aspect-w-16 aspect-h-12">
-            <img src={item.imageUrl} alt={item.name} className="w-full h-full object-center object-cover rounded-lg" />
-          </div>
-        </div>
-        <div className="px-4 flex gap-4">
-          <div className="flex-grow">
-            <Text size="xLarge" className="font-medium">
-              {item.name}
-            </Text>
-          </div>
-          <div className="shrink-1">
-            <Text size="xLarge" className="font-medium text-primary">
-              {formatMoney(item.price)}
-            </Text>
-          </div>
-        </div>
-        <div className="mt-4" />
-        <div className="px-4">
-          <Text size="normal" className="text-text-secondary whitespace-break-spaces">
-            {item.description}
-          </Text>
-        </div>
-        {item.toppings && item.toppings?.length > 0 && !enableOrder && (
-          <div className="mt-4">
-            <List divider noSpacing>
-              <List.Item>
-                <Text size="small" className="text-text-subtle">
-                  Tùy chọn
-                </Text>
-              </List.Item>
-              {item.toppings?.map((topping) => (
-                <List.Item key={topping.id}>
-                  <Text size="large">
-                    <span>{topping.name}</span>
-                    <span className={clsx(['inline ml-1', topping.price > 0 && 'text-primary'])}>
-                      (+{formatMoney(topping.price)})
-                    </span>
-                  </Text>
-                </List.Item>
-              ))}
-            </List>
-          </div>
-        )}
-      </div>
-      <div className="flex gap-4 p-4 sticky bottom-0 bg-background">
-        <Button
-          fullWidth={!enableOrder}
-          variant={enableOrder ? 'secondary' : 'primary'}
-          type="neutral"
-          onClick={onClose}
-        >
-          Đóng
-        </Button>
-        {enableOrder && (
-          <Button className="flex-grow" variant="primary" onClick={onAdd}>
-            Thêm vào giỏ hàng
-          </Button>
-        )}
-      </div>
-    </div>
-  )
-}
-
-function OptionsSheetContent({
-  item,
-  onClose,
-  onAdd,
-}: {
-  item: Product
-  onClose: () => void
-  onAdd: (toppings?: Topping[]) => void
-}) {
-  const [selected, setSelected] = useState(new Map<Topping['id'], Topping>())
-
-  function handleClickAddToCart() {
-    onAdd(Array.from(selected.values()))
-  }
-
-  return (
-    <div className="max-h-[80vh] overflow-auto">
-      <div className="h-full">
-        <div className="p-4">
-          <Text size="xLarge" className="font-medium">
-            {item.name}
-          </Text>
-          <Text size="normal" className="text-text-subtle">
-            Tùy chọn
-          </Text>
-        </div>
-        <div className="h-[1px] bg-divider mx-4" />
-        <div>
-          <List divider noSpacing>
-            {item.toppings?.map((topping) => (
-              <List.Item
-                key={topping.id}
-                onClick={() => {
-                  const checked = !selected.has(topping.id)
-                  if (checked) {
-                    setSelected((prev) => new Map(prev).set(topping.id, topping))
-                  } else {
-                    const copy = new Map(selected)
-                    copy.delete(topping.id)
-                    setSelected(copy)
-                  }
-                }}
-                prefix={
-                  <Checkbox
-                    value={topping.id}
-                    checked={selected.has(topping.id)}
-                    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-                    onChange={(e: any) => {
-                      if (e.target.checked) {
-                        setSelected((prev) => new Map(prev).set(topping.id, topping))
-                      } else {
-                        const copy = new Map(selected)
-                        copy.delete(topping.id)
-                        setSelected(copy)
-                      }
-                    }}
-                  />
-                }
-              >
-                <Text size="large">
-                  <span>{topping.name}</span>
-                  <span className={clsx(['inline ml-1', topping.price > 0 && 'text-primary'])}>
-                    (+{formatMoney(topping.price)})
-                  </span>
-                </Text>
-              </List.Item>
-            ))}
-          </List>
-        </div>
-      </div>
-      <div className="flex p-4 gap-4 sticky bottom-0">
-        <Button variant="secondary" type="neutral" onClick={onClose}>
-          Đóng
-        </Button>
-        <Button className="flex-grow" variant="primary" onClick={handleClickAddToCart}>
-          Thêm vào giỏ hàng
-        </Button>
-      </div>
-    </div>
   )
 }

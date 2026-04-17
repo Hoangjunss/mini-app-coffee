@@ -5,11 +5,15 @@ import plateImage from '@/static/images/plate.svg'
 
 export function MenuEmpty() {
   return (
-    <div className="flex flex-col pt-[148px] px-[72px] gap-4 justify-center items-center">
-      <div>
-        <img src={plateImage} className="h-[60px]" />
+    <div className="empty-state mt-20">
+      <div className="relative">
+        <img src={plateImage} className="empty-icon" alt="Empty menu" />
+        {/* Decorative circles */}
+        <div className="absolute -top-4 -left-4 w-8 h-8 rounded-full bg-primary/5" />
+        <div className="absolute -bottom-2 -right-6 w-12 h-12 rounded-full bg-secondary/10" />
       </div>
-      <Text className="text-text-secondary">Danh sách món đang trống</Text>
+      <div className="empty-title">Menu dang trong</div>
+      <div className="empty-desc">Quan dang cap nhat menu. Vui long quay lai sau!</div>
     </div>
   )
 }

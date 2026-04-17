@@ -11,6 +11,7 @@ export function OrdersTabs() {
   const [tab, setTab] = useOrdersTab()
   const { data } = useOrders()
   const { items } = useCart()
+  
   function handleChangeTab(tab: string) {
     setTab(tab as OrderTabType)
   }
@@ -20,33 +21,41 @@ export function OrdersTabs() {
     data?.orders?.reduce((acc, order) => acc + order.items.reduce((xa, or) => xa + or.quantity, 0), 0) || 0
 
   return (
-    <UITabs activeKey={tab} onChange={handleChangeTab} className="zaui-tabs-fluid">
-      <UITabs.Tab
-        key="cart"
-        label={
-          <span className="flex justify-center">
-            <Text>Món đang chọn</Text>
-            {cartCount > 0 && (
-              <Badge label={String(cartCount)} variant={tab === 'cart' ? 'primary' : 'inactive'}>
-                <span className="ml-3" />
-              </Badge>
-            )}
-          </span>
-        }
-      />
-      <UITabs.Tab
-        key="orders"
-        label={
-          <span className="flex justify-center">
-            <Text>Món đã gọi</Text>
-            {ordersCount > 0 && (
-              <Badge label={String(ordersCount)} variant={tab === 'orders' ? 'primary' : 'inactive'}>
-                <span className="ml-3" />
-              </Badge>
-            )}
-          </span>
-        }
-      />
-    </UITabs>
+    <div className="px-4 pb-3">
+      <UITabs activeKey={tab} onChange={handleChangeTab} className="zaui-tabs-fluid">
+        <UITabs.Tab
+          key="cart"
+          label={
+            <span className="flex items-center justify-center gap-2">
+              <span>Dang chon</span>
+              {cartCount > 0 && (
+                <span className={`
+                  min-w-5 h-5 px-1.5 rounded-full text-xs font-bold flex items-center justify-center
+                  ${tab === 'cart' ? 'bg-primary text-white' : 'bg-text-subtle/20 text-text-subtle'}
+                `}>
+                  {cartCount}
+                </span>
+              )}
+            </span>
+          }
+        />
+        <UITabs.Tab
+          key="orders"
+          label={
+            <span className="flex items-center justify-center gap-2">
+              <span>Da goi</span>
+              {ordersCount > 0 && (
+                <span className={`
+                  min-w-5 h-5 px-1.5 rounded-full text-xs font-bold flex items-center justify-center
+                  ${tab === 'orders' ? 'bg-primary text-white' : 'bg-text-subtle/20 text-text-subtle'}
+                `}>
+                  {ordersCount}
+                </span>
+              )}
+            </span>
+          }
+        />
+      </UITabs>
+    </div>
   )
 }

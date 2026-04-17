@@ -11,18 +11,7 @@ type Props = {
   itemId: string
 }
 
-export function EditNoteSheet(props: Props) {
-  const { open, onClose } = props
-  return (
-    <Portal>
-      <Sheet autoHeight visible={open} onClose={onClose} unmountOnClose>
-        <EditNoteForm {...props} />
-      </Sheet>
-    </Portal>
-  )
-}
-
-function EditNoteForm({ itemId, onClose }: Props) {
+export function EditNoteSheet({ open, onClose, itemId }: Props) {
   const { items, actions } = useCart()
   const item = items[itemId]
   const [note, setNote] = useState(item?.note || '')
@@ -35,26 +24,76 @@ function EditNoteForm({ itemId, onClose }: Props) {
   if (!item) return null
 
   return (
-    <div>
-      <div className="px-4 pt-4 flex flex-col gap-4">
-        <Text size="xLarge" className="font-medium">
-          {item.product.name}
-        </Text>
+    <Portal>
+      <Sheet
+        visible={open}
+        onClose={onClose}
+        height="auto"
+      >
+        {/* Custom header inside Sheet */}
+        <div className="flex items-center gap-3 p-4 border-b border-divider">
+          <img 
+            src={item.product.imageUrl}
+            alt={item.product.name}
+            className="w-10 h-10 rounded-xl object-cover"
+          />
+          <Text className="font-semibold text-text">{item.product.name}</Text>
+        </div>
+        <EditNoteContent
+          note={note}
+          setNote={setNote}
+          onClose={onClose}
+          onSave={handleUpdateNote}
+        />
+      </Sheet>
+    </Portal>
+  )
+}
+
+type EditNoteContentProps = {
+  note: string
+  setNote: (note: string) => void
+  onClose: () => void
+  onSave: () => void
+}
+
+function EditNoteContent({ note, setNote, onClose, onSave }: EditNoteContentProps) {
+  return (
+    <div className="px-5 pb-5">
+      {/* Input */}
+      <div className="mb-5">
+        <label className="block text-sm font-medium text-text mb-2">
+          Ghi chu cho mon an
+        </label>
         <Input.TextArea
-          label="Ghi chú"
-          placeholder="Thêm ghi chú"
-          maxLength={40}
+          placeholder="VD: It duong, khong da, them sua..."
+          maxLength={80}
           showCount
           value={note}
           onChange={(e) => setNote(e.target.value)}
+          className="rounded-xl"
         />
+        <Text size="xSmall" className="text-text-subtle mt-2">
+          Ghi chu se duoc gui den nha bep
+        </Text>
       </div>
-      <div className="flex gap-4 p-4">
-        <Button variant="secondary" type="neutral" onClick={onClose}>
-          Đóng
+      
+      {/* Actions */}
+      <div className="flex gap-3">
+        <Button 
+          variant="secondary" 
+          type="neutral" 
+          onClick={onClose}
+          className="flex-1 rounded-xl"
+        >
+          Huy
         </Button>
-        <Button className="flex-grow" variant="primary" onClick={handleUpdateNote}>
-          Lưu ghi chú
+        <Button 
+          variant="primary" 
+          onClick={onSave}
+          className="flex-[2] rounded-xl"
+        >
+          Luu ghi chu
         </Button>
       </div>
     </div>

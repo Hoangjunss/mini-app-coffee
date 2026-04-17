@@ -5,15 +5,17 @@ import { clsx } from '@/utils/clsx'
 
 const chipVariants = cva(
   [
-    'h-[32px] inline-flex justify-center items-center rounded-full px-3 py-1.5 border border-solid border-[#EBEDEF] bg-[#EBEDEF] active:opacity-80 whitespace-nowrap flex-nowrap',
-    'text-[15px] text-text',
+    'h-[40px] inline-flex justify-center items-center rounded-full px-5 py-2',
+    'border-2 border-solid transition-all duration-200 ease-out',
+    'active:scale-95 whitespace-nowrap flex-nowrap',
+    'text-[14px] font-medium',
   ],
   {
     variants: {
       variant: {
-        outline: 'bg-transparent border-[#EBEDEF]',
-        filled: 'bg-[#EBEDEF]',
-        primary: 'bg-primary border-black/15 text-white',
+        outline: 'bg-transparent border-border text-text-secondary hover:border-primary/30',
+        filled: 'bg-surface border-border text-text-secondary shadow-sm',
+        primary: 'bg-gradient-to-r from-primary to-primary-light border-transparent text-white shadow-fab',
       },
     },
     defaultVariants: {

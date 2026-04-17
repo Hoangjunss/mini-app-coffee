@@ -1,68 +1,91 @@
 /** @type {import('tailwindcss').Config} */
-module.exports = {
-  content: ['./index.html', './src/**/*.{js,ts,jsx,tsx}'],
+export default {
+  content: ['./src/**/*.{js,jsx,ts,tsx}'],
   theme: {
     extend: {
       colors: {
-        // === THEME CAFE: Nâu ấm, be, hiện đại ===
+        // Modern Coffee Theme
         primary: {
-          DEFAULT: 'rgb(var(--color-primary-rgb) / <alpha-value>)',
-          pressed: 'var(--color-primary-pressed)',
-          foreground: 'var(--color-primary-foreground)',
+          DEFAULT: '#8B5A2B',
+          pressed: '#6B4423',
+          light: '#D4A574',
+          50: '#FFF9F2',
+          100: '#FFF0E0',
+          200: '#FFE0C2',
+          300: '#D4A574',
+          400: '#B8865A',
+          500: '#8B5A2B',
+          600: '#6B4423',
+          700: '#4A2F18',
+          800: '#2D1D0F',
+          900: '#1A1008',
         },
-        coffee: {
-          50:  '#fdf8f0',
-          100: '#faebd7',
-          200: '#f5d4a3',
-          300: '#edb86a',
-          400: '#e49b3a',
-          500: '#c17d2a',   // Màu chính cafe
-          600: '#a0621f',
-          700: '#7d4c18',
-          800: '#5c3811',
-          900: '#3d260b',
+        secondary: {
+          DEFAULT: '#D4A574',
+          50: '#FFFBF7',
+          100: '#FFF5EB',
+          200: '#FFE8D4',
+          300: '#D4A574',
+          400: '#C09460',
+          500: '#A67C4B',
         },
-        // Giữ các màu hệ thống của zmp-ui
-        ng: { 10: 'rgb(var(--color-ng-10) / <alpha-value>)' },
-        background: { DEFAULT: 'var(--color-background)' },
-        inactive: {
-          DEFAULT: 'var(--color-inactive)',
-          foreground: 'var(--color-inactive-foreground)',
+        accent: {
+          DEFAULT: '#2D5016',
+          light: '#4A7A2B',
+        },
+        background: '#FFFBF7',
+        surface: {
+          DEFAULT: '#FFFFFF',
+          elevated: '#FFF9F2',
         },
         text: {
-          DEFAULT: 'var(--color-text)',
-          secondary: 'var(--color-text-secondary)',
-          subtle: 'var(--color-text-subtle)',
+          DEFAULT: '#1F1F1F',
+          secondary: '#6B7280',
+          subtle: '#9CA3AF',
         },
-        border: { DEFAULT: 'var(--color-border)' },
-        divider: { DEFAULT: 'var(--color-divider)' },
+        border: '#E8E0D8',
+        divider: 'rgba(139, 90, 43, 0.08)',
+      },
+      fontFamily: {
+        sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
+        serif: ['Playfair Display', 'Georgia', 'serif'],
+      },
+      borderRadius: {
+        '2xl': '16px',
+        '3xl': '20px',
+        '4xl': '28px',
+      },
+      boxShadow: {
+        'soft': '0 4px 20px rgba(139, 90, 43, 0.08)',
+        'medium': '0 8px 32px rgba(139, 90, 43, 0.12)',
+        'strong': '0 12px 48px rgba(139, 90, 43, 0.18)',
+        'fab': '0 8px 32px rgba(139, 90, 43, 0.35)',
+      },
+      backgroundImage: {
+        'gradient-primary': 'linear-gradient(135deg, #8B5A2B 0%, #D4A574 100%)',
+        'gradient-header': 'linear-gradient(180deg, rgba(0,0,0,0.6) 0%, transparent 100%)',
+        'gradient-card': 'linear-gradient(180deg, transparent 0%, rgba(0,0,0,0.5) 100%)',
       },
       animation: {
-        'fade-in': 'fade-in 0.5s ease-in-out',
-        'add-to-cart': 'add-to-cart 0.5s ease-in-out',
-        'steam': 'steam 2s ease-in-out infinite',
+        'bounce-add': 'bounce-add 0.3s ease-in-out',
+        'slide-up': 'slide-up 0.3s ease-out',
+        'fade-in': 'fade-in 0.2s ease-out',
       },
       keyframes: {
+        'bounce-add': {
+          '0%, 100%': { transform: 'scale(1)' },
+          '50%': { transform: 'scale(1.05)' },
+        },
+        'slide-up': {
+          '0%': { transform: 'translateY(20px)', opacity: '0' },
+          '100%': { transform: 'translateY(0)', opacity: '1' },
+        },
         'fade-in': {
-          '0%': { opacity: 0 },
-          '100%': { opacity: 1 },
-        },
-        'add-to-cart': {
-          '0%': { transform: 'scale(1)' },
-          '20%': { transform: 'scale(0.95)' },
-          '50%': { transform: 'scale(1.1)' },
-          '100%': { transform: 'scale(1)' },
-        },
-        'steam': {
-          '0%, 100%': { opacity: 0.3, transform: 'translateY(0)' },
-          '50%': { opacity: 1, transform: 'translateY(-4px)' },
+          '0%': { opacity: '0' },
+          '100%': { opacity: '1' },
         },
       },
     },
   },
-  corePlugins: {
-    preflight: false,
-    aspectRatio: false,
-  },
-  plugins: [require('@tailwindcss/aspect-ratio')],
+  plugins: [],
 }

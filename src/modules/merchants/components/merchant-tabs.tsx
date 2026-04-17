@@ -39,24 +39,44 @@ export function MerchantTabs({ activeTab }: { activeTab: MenuType }) {
 
   return (
     <BottomNavigation fixed activeKey={tab} onChange={handleTabChange}>
-      <BottomNavigation.Item key="menu" label="Menu" icon={<IconNoteSolid />} />
+      <BottomNavigation.Item 
+        key="menu" 
+        label="Menu" 
+        icon={
+          <div className="transition-transform duration-200">
+            <IconNoteSolid size={24} />
+          </div>
+        } 
+      />
       {enableOrder && (
         <BottomNavigation.Item
           className="z-10"
-          label="Món đang chọn"
+          label="Gio hang"
           key="orders"
           icon={
             total > 0 ? (
-              <Badge label={String(total)}>
-                <IconCookPotSolid />
+              <Badge label={String(total)} variant="primary">
+                <div className="transition-transform duration-200">
+                  <IconCookPotSolid size={24} />
+                </div>
               </Badge>
             ) : (
-              <IconCookPotSolid />
+              <div className="transition-transform duration-200">
+                <IconCookPotSolid size={24} />
+              </div>
             )
           }
         />
       )}
-      <BottomNavigation.Item key="info" label="Nhà hàng" icon={<IconRestaurant />} />
+      <BottomNavigation.Item 
+        key="info" 
+        label="Cua hang" 
+        icon={
+          <div className="transition-transform duration-200">
+            <IconRestaurant size={24} />
+          </div>
+        } 
+      />
     </BottomNavigation>
   )
 }

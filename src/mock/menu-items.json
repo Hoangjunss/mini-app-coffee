@@ -5,7 +5,7 @@
     {
       "category": {
         "id": 1, "name": "Cà phê pha máy",
-        "description": null, "merchantId": 1, "status": "ACTIVE"
+        "description": "Espresso & Milk-based coffee", "merchantId": 1, "status": "ACTIVE"
       },
       "products": [
         {
@@ -49,13 +49,72 @@
           "defaultSugar": "70%",
           "iceOptions": ["Không đá", "Ít đá", "Bình thường", "Nhiều đá"],
           "defaultIce": "Bình thường"
+        },
+        {
+          "id": 3,
+          "name": "Americano",
+          "price": 45000,
+          "description": "Espresso pha loãng với nước nóng, vị thanh khiết.",
+          "imageUrl": "https://images.unsplash.com/photo-1551030173-122aabc4489c?w=400",
+          "status": "ACTIVE",
+          "sizes": [
+            { "label": "S", "priceModifier": -5000 },
+            { "label": "M", "priceModifier": 0 },
+            { "label": "L", "priceModifier": 10000 }
+          ],
+          "toppings": [],
+          "sugarOptions": ["0%", "30%", "50%", "70%", "100%"],
+          "defaultSugar": "0%",
+          "iceOptions": ["Không đá", "Ít đá", "Bình thường"],
+          "defaultIce": "Không đá"
+        },
+        {
+          "id": 4,
+          "name": "Mocha",
+          "price": 65000,
+          "description": "Espresso kết hợp chocolate và sữa tươi.",
+          "imageUrl": "https://images.unsplash.com/photo-1578314675249-a6910f80cc4e?w=400",
+          "status": "ACTIVE",
+          "sizes": [
+            { "label": "S", "priceModifier": -5000 },
+            { "label": "M", "priceModifier": 0 },
+            { "label": "L", "priceModifier": 10000 }
+          ],
+          "toppings": [
+            { "id": 1, "name": "Kem Cheese", "price": 15000, "status": "ACTIVE" },
+            { "id": 4, "name": "Whipped Cream", "price": 10000, "status": "ACTIVE" }
+          ],
+          "sugarOptions": ["0%", "30%", "50%", "70%", "100%"],
+          "defaultSugar": "70%",
+          "iceOptions": ["Ít đá", "Bình thường", "Nhiều đá"],
+          "defaultIce": "Bình thường"
+        },
+        {
+          "id": 5,
+          "name": "Caramel Macchiato",
+          "price": 65000,
+          "description": "Caramel ngọt ngào, vanilla và espresso.",
+          "imageUrl": "https://images.unsplash.com/photo-1485808191679-5f86510681a2?w=400",
+          "status": "ACTIVE",
+          "sizes": [
+            { "label": "S", "priceModifier": -5000 },
+            { "label": "M", "priceModifier": 0 },
+            { "label": "L", "priceModifier": 10000 }
+          ],
+          "toppings": [
+            { "id": 3, "name": "Syrup Caramel", "price": 10000, "status": "ACTIVE" }
+          ],
+          "sugarOptions": ["0%", "30%", "50%", "70%", "100%"],
+          "defaultSugar": "70%",
+          "iceOptions": ["Ít đá", "Bình thường", "Nhiều đá"],
+          "defaultIce": "Bình thường"
         }
       ]
     },
     {
       "category": {
         "id": 2, "name": "Cà phê truyền thống",
-        "description": null, "merchantId": 1, "status": "ACTIVE"
+        "description": "Phin cà phê đậm đà bản sắc Việt", "merchantId": 1, "status": "ACTIVE"
       },
       "products": [
         {
@@ -88,13 +147,44 @@
           "defaultSugar": "100%",
           "iceOptions": ["Ít đá", "Bình thường", "Nhiều đá"],
           "defaultIce": "Bình thường"
+        },
+        {
+          "id": 12,
+          "name": "Cà phê đen đá",
+          "price": 25000,
+          "description": "Cà phê phin nguyên chất, đậm vị.",
+          "imageUrl": "https://images.unsplash.com/photo-1517701550927-30cf4ba1dba5?w=400",
+          "status": "ACTIVE",
+          "sizes": [
+            { "label": "S", "priceModifier": 0 },
+            { "label": "L", "priceModifier": 5000 }
+          ],
+          "toppings": [],
+          "sugarOptions": ["0%", "50%", "100%"],
+          "defaultSugar": "0%",
+          "iceOptions": ["Ít đá", "Bình thường", "Nhiều đá"],
+          "defaultIce": "Nhiều đá"
+        },
+        {
+          "id": 13,
+          "name": "Cà phê trứng",
+          "price": 45000,
+          "description": "Cà phê phin đánh cùng lòng đỏ trứng, béo mịn.",
+          "imageUrl": "https://images.unsplash.com/photo-1521017432531-fbd92d768814?w=400",
+          "status": "ACTIVE",
+          "sizes": [],
+          "toppings": [],
+          "sugarOptions": ["0%", "50%", "100%"],
+          "defaultSugar": "50%",
+          "iceOptions": [],
+          "defaultIce": null
         }
       ]
     },
     {
       "category": {
         "id": 3, "name": "Trà trái cây",
-        "description": null, "merchantId": 1, "status": "ACTIVE"
+        "description": "Trà tươi kết hợp trái cây nhiệt đới", "merchantId": 1, "status": "ACTIVE"
       },
       "products": [
         {
@@ -117,13 +207,73 @@
           "defaultSugar": "70%",
           "iceOptions": ["Ít đá", "Bình thường", "Nhiều đá"],
           "defaultIce": "Nhiều đá"
+        },
+        {
+          "id": 21,
+          "name": "Trà vải",
+          "price": 45000,
+          "description": "Trà xanh kết hợp vải thiều thanh mát.",
+          "imageUrl": "https://images.unsplash.com/photo-1556679343-c7306c1976bc?w=400",
+          "status": "ACTIVE",
+          "sizes": [
+            { "label": "M", "priceModifier": 0 },
+            { "label": "L", "priceModifier": 10000 }
+          ],
+          "toppings": [
+            { "id": 5, "name": "Trân châu đen", "price": 10000, "status": "ACTIVE" },
+            { "id": 8, "name": "Vải tươi", "price": 15000, "status": "ACTIVE" }
+          ],
+          "sugarOptions": ["0%", "50%", "70%", "100%"],
+          "defaultSugar": "70%",
+          "iceOptions": ["Ít đá", "Bình thường", "Nhiều đá"],
+          "defaultIce": "Nhiều đá"
+        },
+        {
+          "id": 22,
+          "name": "Trà dâu tây",
+          "price": 49000,
+          "description": "Trà đen cùng dâu tây tươi chua ngọt.",
+          "imageUrl": "https://images.unsplash.com/photo-1556679343-c7306c1976bc?w=400",
+          "status": "ACTIVE",
+          "sizes": [
+            { "label": "M", "priceModifier": 0 },
+            { "label": "L", "priceModifier": 10000 }
+          ],
+          "toppings": [
+            { "id": 5, "name": "Trân châu đen", "price": 10000, "status": "ACTIVE" },
+            { "id": 9, "name": "Dâu tươi", "price": 15000, "status": "ACTIVE" }
+          ],
+          "sugarOptions": ["0%", "50%", "70%", "100%"],
+          "defaultSugar": "70%",
+          "iceOptions": ["Ít đá", "Bình thường", "Nhiều đá"],
+          "defaultIce": "Nhiều đá"
+        },
+        {
+          "id": 23,
+          "name": "Trà xoài",
+          "price": 49000,
+          "description": "Trà xanh kết hợp xoài chín ngọt.",
+          "imageUrl": "https://images.unsplash.com/photo-1556679343-c7306c1976bc?w=400",
+          "status": "ACTIVE",
+          "sizes": [
+            { "label": "M", "priceModifier": 0 },
+            { "label": "L", "priceModifier": 10000 }
+          ],
+          "toppings": [
+            { "id": 5, "name": "Trân châu đen", "price": 10000, "status": "ACTIVE" },
+            { "id": 10, "name": "Xoài miếng", "price": 15000, "status": "ACTIVE" }
+          ],
+          "sugarOptions": ["0%", "50%", "70%", "100%"],
+          "defaultSugar": "70%",
+          "iceOptions": ["Ít đá", "Bình thường", "Nhiều đá"],
+          "defaultIce": "Nhiều đá"
         }
       ]
     },
     {
       "category": {
-        "id": 4, "name": "Đá xay",
-        "description": null, "merchantId": 1, "status": "ACTIVE"
+        "id": 4, "name": "Đá xay (Frappuccino)",
+        "description": "Đồ uống xay mát lạnh", "merchantId": 1, "status": "ACTIVE"
       },
       "products": [
         {
@@ -145,13 +295,73 @@
           "defaultSugar": "70%",
           "iceOptions": [],
           "defaultIce": null
+        },
+        {
+          "id": 31,
+          "name": "Đá xay Caramel",
+          "price": 65000,
+          "description": "Caramel ngọt ngào xay cùng đá và sữa.",
+          "imageUrl": "https://images.unsplash.com/photo-1572491233440-7882f60ff2e6?w=400",
+          "status": "ACTIVE",
+          "sizes": [
+            { "label": "M", "priceModifier": 0 },
+            { "label": "L", "priceModifier": 10000 }
+          ],
+          "toppings": [
+            { "id": 1, "name": "Kem Cheese", "price": 15000, "status": "ACTIVE" },
+            { "id": 3, "name": "Syrup Caramel", "price": 10000, "status": "ACTIVE" }
+          ],
+          "sugarOptions": ["0%", "50%", "70%", "100%"],
+          "defaultSugar": "70%",
+          "iceOptions": [],
+          "defaultIce": null
+        },
+        {
+          "id": 32,
+          "name": "Đá xay Chocolate",
+          "price": 65000,
+          "description": "Socola đậm vị xay mát lạnh.",
+          "imageUrl": "https://images.unsplash.com/photo-1572491233440-7882f60ff2e6?w=400",
+          "status": "ACTIVE",
+          "sizes": [
+            { "label": "M", "priceModifier": 0 },
+            { "label": "L", "priceModifier": 10000 }
+          ],
+          "toppings": [
+            { "id": 1, "name": "Kem Cheese", "price": 15000, "status": "ACTIVE" },
+            { "id": 4, "name": "Whipped Cream", "price": 10000, "status": "ACTIVE" }
+          ],
+          "sugarOptions": ["0%", "50%", "70%", "100%"],
+          "defaultSugar": "70%",
+          "iceOptions": [],
+          "defaultIce": null
+        },
+        {
+          "id": 33,
+          "name": "Đá xay Cookies & Cream",
+          "price": 69000,
+          "description": "Vị bánh quy Oreo thơm ngon.",
+          "imageUrl": "https://images.unsplash.com/photo-1572491233440-7882f60ff2e6?w=400",
+          "status": "ACTIVE",
+          "sizes": [
+            { "label": "M", "priceModifier": 0 },
+            { "label": "L", "priceModifier": 10000 }
+          ],
+          "toppings": [
+            { "id": 1, "name": "Kem Cheese", "price": 15000, "status": "ACTIVE" },
+            { "id": 11, "name": "Oreo crumbs", "price": 10000, "status": "ACTIVE" }
+          ],
+          "sugarOptions": ["0%", "50%", "70%", "100%"],
+          "defaultSugar": "70%",
+          "iceOptions": [],
+          "defaultIce": null
         }
       ]
     },
     {
       "category": {
         "id": 5, "name": "Bánh ngọt",
-        "description": null, "merchantId": 1, "status": "ACTIVE"
+        "description": "Bánh tươi mỗi ngày", "merchantId": 1, "status": "ACTIVE"
       },
       "products": [
         {
@@ -177,6 +387,106 @@
           "toppings": [],
           "sugarOptions": [],
           "iceOptions": []
+        },
+        {
+          "id": 42,
+          "name": "Bánh Cheesecake dâu",
+          "price": 59000,
+          "description": "Cheesecake mịn, lớp sốt dâu tươi.",
+          "imageUrl": "https://images.unsplash.com/photo-1533134242443-d4fd215305ad?w=400",
+          "status": "ACTIVE",
+          "sizes": [],
+          "toppings": [],
+          "sugarOptions": [],
+          "iceOptions": []
+        },
+        {
+          "id": 43,
+          "name": "Bánh Brownie",
+          "price": 49000,
+          "description": "Brownie chocolate đậm vị, hạnh nhân giòn.",
+          "imageUrl": "https://images.unsplash.com/photo-1606313564200-e75d5e30476c?w=400",
+          "status": "ACTIVE",
+          "sizes": [],
+          "toppings": [],
+          "sugarOptions": [],
+          "iceOptions": []
+        },
+        {
+          "id": 44,
+          "name": "Bánh mousse matcha",
+          "price": 55000,
+          "description": "Mousse matcha Nhật, lớp đế bông lan.",
+          "imageUrl": "https://images.unsplash.com/photo-1578985545062-69928b1b958e?w=400",
+          "status": "ACTIVE",
+          "sizes": [],
+          "toppings": [],
+          "sugarOptions": [],
+          "iceOptions": []
+        }
+      ]
+    },
+    {
+      "category": {
+        "id": 6, "name": "Sinh tố & Nước ép",
+        "description": "Trái cây tươi nguyên chất", "merchantId": 1, "status": "ACTIVE"
+      },
+      "products": [
+        {
+          "id": 50,
+          "name": "Sinh tố bơ",
+          "price": 45000,
+          "description": "Bơ tươi xay nhuyễn cùng sữa đặc.",
+          "imageUrl": "https://images.unsplash.com/photo-1526470498-9ae73c665de8?w=400",
+          "status": "ACTIVE",
+          "sizes": [],
+          "toppings": [],
+          "sugarOptions": ["0%", "50%", "100%"],
+          "defaultSugar": "50%",
+          "iceOptions": ["Ít đá", "Bình thường", "Nhiều đá"],
+          "defaultIce": "Bình thường"
+        },
+        {
+          "id": 51,
+          "name": "Sinh tố xoài",
+          "price": 45000,
+          "description": "Xoài chín ngọt xay cùng sữa tươi.",
+          "imageUrl": "https://images.unsplash.com/photo-1526470498-9ae73c665de8?w=400",
+          "status": "ACTIVE",
+          "sizes": [],
+          "toppings": [],
+          "sugarOptions": ["0%", "50%", "100%"],
+          "defaultSugar": "50%",
+          "iceOptions": ["Ít đá", "Bình thường", "Nhiều đá"],
+          "defaultIce": "Bình thường"
+        },
+        {
+          "id": 52,
+          "name": "Sinh tố dâu",
+          "price": 49000,
+          "description": "Dâu tươi xay mát lạnh.",
+          "imageUrl": "https://images.unsplash.com/photo-1526470498-9ae73c665de8?w=400",
+          "status": "ACTIVE",
+          "sizes": [],
+          "toppings": [],
+          "sugarOptions": ["0%", "50%", "100%"],
+          "defaultSugar": "50%",
+          "iceOptions": ["Ít đá", "Bình thường", "Nhiều đá"],
+          "defaultIce": "Bình thường"
+        },
+        {
+          "id": 53,
+          "name": "Nước ép cam",
+          "price": 39000,
+          "description": "Cam tươi ép 100%.",
+          "imageUrl": "https://images.unsplash.com/photo-1613478223719-2ab802602423?w=400",
+          "status": "ACTIVE",
+          "sizes": [],
+          "toppings": [],
+          "sugarOptions": ["0%", "50%"],
+          "defaultSugar": "0%",
+          "iceOptions": ["Ít đá", "Bình thường"],
+          "defaultIce": "Bình thường"
         }
       ]
     }
