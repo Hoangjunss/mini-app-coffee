@@ -1,0 +1,184 @@
+{
+  "error": 0,
+  "message": "Successful",
+  "data": [
+    {
+      "category": {
+        "id": 1, "name": "Cà phê pha máy",
+        "description": null, "merchantId": 1, "status": "ACTIVE"
+      },
+      "products": [
+        {
+          "id": 1,
+          "name": "Cappuccino",
+          "price": 55000,
+          "description": "Espresso đậm đà hòa quyện với milk foam mịn màng.",
+          "imageUrl": "https://images.unsplash.com/photo-1534778101976-62847782c213?w=400",
+          "status": "ACTIVE",
+          "sizes": [
+            { "label": "S", "priceModifier": -5000 },
+            { "label": "M", "priceModifier": 0 },
+            { "label": "L", "priceModifier": 10000 }
+          ],
+          "toppings": [
+            { "id": 1, "name": "Kem Cheese", "price": 15000, "status": "ACTIVE" },
+            { "id": 2, "name": "Syrup Vanilla", "price": 10000, "status": "ACTIVE" }
+          ],
+          "sugarOptions": ["0%", "30%", "50%", "70%", "100%"],
+          "defaultSugar": "50%",
+          "iceOptions": ["Không đá", "Ít đá", "Bình thường"],
+          "defaultIce": "Ít đá"
+        },
+        {
+          "id": 2,
+          "name": "Latte",
+          "price": 55000,
+          "description": "Espresso nhẹ nhàng với steamed milk ấm áp.",
+          "imageUrl": "https://images.unsplash.com/photo-1570968915860-54d5c301fa9f?w=400",
+          "status": "ACTIVE",
+          "sizes": [
+            { "label": "S", "priceModifier": -5000 },
+            { "label": "M", "priceModifier": 0 },
+            { "label": "L", "priceModifier": 10000 }
+          ],
+          "toppings": [
+            { "id": 1, "name": "Kem Cheese", "price": 15000, "status": "ACTIVE" },
+            { "id": 3, "name": "Syrup Caramel", "price": 10000, "status": "ACTIVE" }
+          ],
+          "sugarOptions": ["0%", "30%", "50%", "70%", "100%"],
+          "defaultSugar": "70%",
+          "iceOptions": ["Không đá", "Ít đá", "Bình thường", "Nhiều đá"],
+          "defaultIce": "Bình thường"
+        }
+      ]
+    },
+    {
+      "category": {
+        "id": 2, "name": "Cà phê truyền thống",
+        "description": null, "merchantId": 1, "status": "ACTIVE"
+      },
+      "products": [
+        {
+          "id": 10,
+          "name": "Cà phê sữa đá",
+          "price": 35000,
+          "description": "Vị đắng của cà phê phin kết hợp sữa đặc ngọt ngào.",
+          "imageUrl": "https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=400",
+          "status": "ACTIVE",
+          "sizes": [
+            { "label": "S", "priceModifier": 0 },
+            { "label": "L", "priceModifier": 10000 }
+          ],
+          "toppings": [],
+          "sugarOptions": ["0%", "50%", "100%"],
+          "defaultSugar": "100%",
+          "iceOptions": ["Ít đá", "Bình thường", "Nhiều đá"],
+          "defaultIce": "Nhiều đá"
+        },
+        {
+          "id": 11,
+          "name": "Bạc xỉu",
+          "price": 30000,
+          "description": "Sữa nhiều hơn cà phê, vị nhẹ nhàng dễ uống.",
+          "imageUrl": "https://images.unsplash.com/photo-1553361371-9b22f78e8b1d?w=400",
+          "status": "ACTIVE",
+          "sizes": [],
+          "toppings": [],
+          "sugarOptions": ["0%", "50%", "100%"],
+          "defaultSugar": "100%",
+          "iceOptions": ["Ít đá", "Bình thường", "Nhiều đá"],
+          "defaultIce": "Bình thường"
+        }
+      ]
+    },
+    {
+      "category": {
+        "id": 3, "name": "Trà trái cây",
+        "description": null, "merchantId": 1, "status": "ACTIVE"
+      },
+      "products": [
+        {
+          "id": 20,
+          "name": "Trà đào cam sả",
+          "price": 45000,
+          "description": "Hương đào tươi mát kết hợp cam và sả thơm lừng.",
+          "imageUrl": "https://images.unsplash.com/photo-1556679343-c7306c1976bc?w=400",
+          "status": "ACTIVE",
+          "sizes": [
+            { "label": "M", "priceModifier": 0 },
+            { "label": "L", "priceModifier": 10000 }
+          ],
+          "toppings": [
+            { "id": 5, "name": "Trân châu đen", "price": 10000, "status": "ACTIVE" },
+            { "id": 6, "name": "Đào miếng", "price": 10000, "status": "ACTIVE" },
+            { "id": 7, "name": "Thạch cà phê", "price": 10000, "status": "ACTIVE" }
+          ],
+          "sugarOptions": ["0%", "50%", "70%", "100%"],
+          "defaultSugar": "70%",
+          "iceOptions": ["Ít đá", "Bình thường", "Nhiều đá"],
+          "defaultIce": "Nhiều đá"
+        }
+      ]
+    },
+    {
+      "category": {
+        "id": 4, "name": "Đá xay",
+        "description": null, "merchantId": 1, "status": "ACTIVE"
+      },
+      "products": [
+        {
+          "id": 30,
+          "name": "Đá xay Matcha",
+          "price": 65000,
+          "description": "Matcha Nhật đắng nhẹ, xay mịn với sữa tươi.",
+          "imageUrl": "https://images.unsplash.com/photo-1582467029786-ac5e2da94f6d?w=400",
+          "status": "ACTIVE",
+          "sizes": [
+            { "label": "M", "priceModifier": 0 },
+            { "label": "L", "priceModifier": 10000 }
+          ],
+          "toppings": [
+            { "id": 1, "name": "Kem Cheese", "price": 15000, "status": "ACTIVE" },
+            { "id": 5, "name": "Trân châu đen", "price": 10000, "status": "ACTIVE" }
+          ],
+          "sugarOptions": ["0%", "50%", "70%", "100%"],
+          "defaultSugar": "70%",
+          "iceOptions": [],
+          "defaultIce": null
+        }
+      ]
+    },
+    {
+      "category": {
+        "id": 5, "name": "Bánh ngọt",
+        "description": null, "merchantId": 1, "status": "ACTIVE"
+      },
+      "products": [
+        {
+          "id": 40,
+          "name": "Bánh Croissant bơ",
+          "price": 45000,
+          "description": "Croissant bơ Pháp, giòn ngoài mềm trong.",
+          "imageUrl": "https://images.unsplash.com/photo-1555507036-ab1f4038808a?w=400",
+          "status": "ACTIVE",
+          "sizes": [],
+          "toppings": [],
+          "sugarOptions": [],
+          "iceOptions": []
+        },
+        {
+          "id": 41,
+          "name": "Bánh Tiramisu",
+          "price": 55000,
+          "description": "Tiramisu Ý truyền thống với mascarpone béo ngậy.",
+          "imageUrl": "https://images.unsplash.com/photo-1571877227200-a0d98ea607e9?w=400",
+          "status": "ACTIVE",
+          "sizes": [],
+          "toppings": [],
+          "sugarOptions": [],
+          "iceOptions": []
+        }
+      ]
+    }
+  ]
+}
